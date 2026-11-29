@@ -3,8 +3,8 @@
 Install `seed-mcp` to give your agent workflows for Seedream images, Seedance
 video, Seed Audio, Seed TTS, and ModelArk reference files. The skill uses your
 existing MCP connection and teaches the agent to recover tasks and save results.
-Read the [skill instructions](skills/seed-mcp/SKILL.md) or find the skill on
-[skills.sh](https://skills.sh/byteplus-sa/seed-mcp-skill/seed-mcp).
+Read the [skill instructions](skills/seed-mcp/SKILL.md). The skill also appears
+on skills.sh as `byteplus-sa/seed-mcp-skill/seed-mcp`.
 
 ## Install
 
@@ -19,8 +19,8 @@ Select your agent when prompted. Add `-g` to make the skill available across
 your projects. For manual installation, copy `skills/seed-mcp/` into the skill
 directory supported by your client.
 
-Configure your MCP connection and provider keys separately using the
-[Seed MCP connection guide](https://byteplus-sa.github.io/seed-mcp-docs/setup/install/).
+Configure your MCP connection and provider keys in your client. See the bundled
+[connection guide](skills/seed-mcp/references/connection.md).
 
 ## Try it
 
@@ -29,5 +29,6 @@ Use the seed-mcp skill and my Seed MCP connection. Show the available media
 services and models using discovery only. Do not generate or upload anything.
 ```
 
-For exact tool inputs and output formats, see the live server schema or the
-[hosted tool reference](https://byteplus-sa.github.io/seed-mcp-docs/capabilities/).
+For media inputs, delivery and private reference handling, see the bundled
+[media workflows](skills/seed-mcp/references/media-workflows.md). Use the live
+tool schemas for exact tool fields and current capabilities.
