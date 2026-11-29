@@ -1,0 +1,32 @@
+# Seed MCP Agent Skill
+
+Install `seed-mcp` to give your agent workflows for Seedream images, Seedance
+video, Seed Audio, Seed TTS, and ModelArk reference files. The skill uses your
+existing MCP connection and teaches the agent to recover tasks and save results.
+Read the [skill instructions](skills/seed-mcp/SKILL.md).
+
+## Install
+
+Run this from the project where you want the skill available. The Skills CLI
+requires Node.js 22.20 or later, npm and Git.
+
+```bash
+npx skills add byteplus-sa/seed-mcp-skill --skill seed-mcp
+```
+
+Select your agent when prompted. Add `-g` to make the skill available across
+your projects. For manual installation, copy `skills/seed-mcp/` into the skill
+directory supported by your client.
+
+Configure your MCP connection and provider keys separately using the
+[Seed MCP connection guide](https://byteplus-sa.github.io/seed-mcp-docs/setup/install/).
+
+## Try it
+
+```text
+Use the seed-mcp skill and my Seed MCP connection. Show the available media
+services and models using discovery only. Do not generate or upload anything.
+```
+
+For exact tool inputs and output formats, see the live server schema or the
+[hosted tool reference](https://byteplus-sa.github.io/seed-mcp-docs/capabilities/).
