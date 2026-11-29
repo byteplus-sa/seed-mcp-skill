@@ -56,8 +56,9 @@ previews an image request without generating an image.
 
 Hosted managed Files accept HTTPS URLs. For a local reference, use the
 [ModelArk upload flow](https://byteplus-sa.github.io/seed-mcp-docs/files/#upload-a-local-file)
-on the file-capable client. Use an existing authorized `asset://` reference only
-with Seedance and where the connected schema supports it.
+on the file-capable client. Stop polling if file processing fails and report
+the file ID and returned error. Use an existing authorized `asset://` reference
+only with Seedance and where the connected schema supports it.
 
 ## Poll, recover and deliver
 
