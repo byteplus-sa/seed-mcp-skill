@@ -65,7 +65,7 @@ previews an image request without generating an image.
 - Check `isError` first. Errors may be text-only. Also review `item_errors`,
   variation errors or task errors in a successful tool response. Keep accepted
   task and file IDs even alongside errors. Keep request IDs for diagnostics.
-- Poll every accepted video ID with `gen_task_get` through the client's private
+- Poll accepted Seedance IDs with `gen_task_get` through the client's private
   result handling. Wait `recommended_poll_after_ms` between reads. An unresolved
   ID in `errors` can coexist with `all_terminal=true`. Continue polling active or
   unknown statuses.

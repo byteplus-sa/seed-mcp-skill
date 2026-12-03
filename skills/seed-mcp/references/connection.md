@@ -8,16 +8,13 @@ MCP endpoint supplied by their operator. The usual connection name is `ark-seed`
 Where supported, set the client tool timeout to 660 seconds for the default
 600-second server deadline.
 
-Seed Audio 1.5 uses the ModelArk key for `seed_audio_15_generate` and Files
-operations. Seed Audio 1.0 and Seed TTS use the Seed Speech key.
-
 The user supplies any required credentials through the client's protected or
 environment-backed header settings.
 
 | Header | Purpose |
 | --- | --- |
-| `X-ModelArk-Api-Key` | Seedream, Seedance and managed Files |
-| `X-Seed-Speech-Api-Key` | Seed Audio and Seed TTS |
+| `X-ModelArk-Api-Key` | Seedream, Seedance, Seed Audio 1.5 and managed Files |
+| `X-Seed-Speech-Api-Key` | Seed Audio 1.0 and Seed TTS |
 | `X-MCP-Client-Secret` | Optional per-client admission separation |
 
 Keep header values outside chat and model-visible tool arguments. Use the
