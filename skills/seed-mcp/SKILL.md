@@ -1,6 +1,6 @@
 ---
 name: seed-mcp
-description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, create Seed Audio soundscapes, synthesize exact text with Seed TTS, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
+description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, animate portraits from audio with OmniHuman 2.0, create Seed Audio soundscapes, synthesize exact text with Seed TTS, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
 ---
 
 # Seed MCP
@@ -17,7 +17,7 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
    use its read tool directly.
 3. Use live tool schemas and discovered limits for arguments. Send arguments
    inside `input` and call tools directly. Preserve an explicitly requested
-   model and use its exact discovered ID. For hosted image or video generation,
+   model and use its exact discovered ID where the tool accepts a model. For hosted Seedream or Seedance,
    omit `model` to use the service default when the user has no preference.
 
 ## Protect credentials and media access
@@ -38,8 +38,9 @@ the affected tools, safe references and output handling.
 | Intent | Tools and behavior |
 | --- | --- |
 | Generate or edit an image | Use `seedream_generate_image`. For edits, pass the source in `images` and describe only the desired change. Use optional `point` or `bbox` for a targeted edit. |
-| Create a video | Submit once with `seedance_create_task`. Keep every accepted `task_id`, then poll with `gen_task_get`. Check model-specific limits and modes before sending references, editing, extending or using Draft. |
-| Find an existing video | Use `gen_task_get` for known IDs. Use `gen_task_list` for recent tasks when an ID is missing. Match the task to the user's request before acting on it. |
+| Create a Seedance video | Submit once with `seedance_create_task`. Keep every accepted `task_id`, then poll with `gen_task_get`. Check model-specific limits and modes before sending references, editing, extending or using Draft. |
+| Find an existing Seedance video | Use `gen_task_get` for known IDs. Use `gen_task_list` for recent tasks when an ID is missing. Match the task to the user's request before acting on it. |
+| Animate a portrait with audio | Check that the connection lists `omnihuman_create_task`, `omnihuman_get_task` and `omnihuman_cancel_task`. Submit once with an `image_url` and an `audio_url`, then poll the accepted ID. See [OmniHuman workflow](references/media-workflows.md#omnihuman-20-avatar-video). |
 | Generate scene audio | Use `seed_audio_generate` with a `text_prompt` that describes the desired scene, including speech, music or sound effects as applicable. |
 | Speak exact text | Use `seed_tts_generate` with exactly one of `text` or `ssml` and an authorized `voice_id`. Preserve supplied wording. |
 | Prepare a managed reference | Use the client-side managed Files workflow for private media. Use public HTTPS references approved for provider access or an authorized Seedance `asset://` ID in agent calls. |
@@ -50,7 +51,7 @@ or dates would change the requested reading.
 Match the requested count and configuration before submitting paid generation.
 For a preview, use `dry_run=true` on Seedream or Seedance with the provider
 key configured. Estimates are static, and previewing Draft promotion can read
-the existing provider task. Audio tools have no dry run. The example below
+the existing provider task. Audio and OmniHuman tools have no dry run. The example below
 previews an image request without generating an image.
 
 **`seedream_generate_image`**
@@ -64,7 +65,7 @@ previews an image request without generating an image.
 - Check `isError` first. Errors may be text-only. Also review `item_errors`,
   variation errors or task errors in a successful tool response. Keep accepted
   task and file IDs even alongside errors. Keep request IDs for diagnostics.
-- Poll every accepted video ID with `gen_task_get` through the client's private
+- Poll accepted Seedance IDs with `gen_task_get` through the client's private
   result handling. Wait `recommended_poll_after_ms` between reads. An unresolved
   ID in `errors` can coexist with `all_terminal=true`. Continue polling active or
   unknown statuses.
@@ -76,7 +77,11 @@ previews an image request without generating an image.
   Retry eligible status reads with backoff. Resume existing work before
   considering a fresh submission, and never automatically replay an uncertain
   create, upload, cancellation, deletion or synthesis. Omit `idempotency_key`.
-- For hosted video polling use `persist_output=false`. Use client-managed
+- For OmniHuman, use `omnihuman_get_task` with the original `task_id`. Poll queued
+  or running jobs with backoff. Retrieve the successful video through the trusted
+  client within one hour. To cancel queued work after user authorization, call
+  `omnihuman_cancel_task` with that ID and `confirm=true`.
+- For hosted Seedance polling use `persist_output=false`. Use client-managed
   delivery to attach or present generated media. Share only safely obtained
   status and IDs if secure delivery is unavailable. Keep signed URLs out of
   chat and shared logs.
