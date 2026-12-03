@@ -1,7 +1,7 @@
 # Seed MCP Agent Skill
 
 Install `seed-mcp` to give your agent workflows for Seedream images, Seedance
-video, Seed Audio, Seed TTS, and ModelArk reference files. The skill uses your
+video, OmniHuman 2.0 avatar video, Seed Audio, Seed TTS, and ModelArk reference files. The skill uses your
 existing MCP connection and teaches the agent to recover tasks and save results.
 Read the [skill instructions](skills/seed-mcp/SKILL.md). The skill also appears
 on skills.sh as `byteplus-sa/seed-mcp-skill/seed-mcp`.
@@ -21,6 +21,14 @@ directory supported by your client.
 
 Configure your MCP connection and provider keys in your client. See the bundled
 [connection guide](skills/seed-mcp/references/connection.md).
+
+## OmniHuman 2.0 availability
+
+On a connection that lists the OmniHuman tools, your agent can submit a portrait
+and driving audio, poll the accepted task, or cancel a queued task. Hosted MCP
+uses a BytePlus Vision API Key. Check the live tool list and `ark_list_models`
+before requesting generation. Installing this skill leaves the server's tool
+inventory unchanged. [Vision API key setup](skills/seed-mcp/references/connection.md)
 
 ## Try it
 
