@@ -19,6 +19,30 @@ as a media input. If the client cannot bind a private reference securely, use
 a user-approved public reference or an authorized Seedance asset ID when
 available. Keep the original access URL private.
 
+## Custom SRT dubbing
+
+Seed Audio 1.5 can dub from a UTF-8 target-language SRT hosted in
+ModelArk-managed Files, with no separate TOS bucket. Upload a local SRT from the
+client using `seed-mcp-upload --purpose agent` or the ModelArk Files multipart
+API with `purpose=agent`. An existing HTTPS SRT URL that ModelArk can fetch can
+be used directly for dubbing.
+
+1. Use the ModelArk key throughout. Pass the returned file ID to `ark_file_get`
+   until the file is `active` and has a `download_url`.
+2. Bind the complete signed `download_url` privately to
+   `dubbing_config.custom_subtitle.url` in `seed_audio_15_generate`. Set
+   `custom_subtitle.format` to `srt`, `dubbing_config.target_language` to the
+   SRT language, and `dubbing_video_url` to a fetchable HTTPS source video URL.
+   The video can use a separate ModelArk Files `download_url`. Use file IDs
+   for retrieval and HTTPS URLs for the dubbing inputs.
+3. Keep each cue at most 15 seconds and within the video duration. Cues must
+   be ordered and non-overlapping. Omit `glossaries` when supplying the SRT.
+   The model uses the supplied text and timeline and skips automatic translation.
+
+Request `include: ["video_url", "subtitles.srt"]` when the caller needs those
+optional artifacts. Check what the provider returns and keep signed links in
+the client. [ModelArk dubbing input reference](https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/generate-audio-api)
+
 ## Choose the right call and result
 
 | Task | Inputs and delivery |

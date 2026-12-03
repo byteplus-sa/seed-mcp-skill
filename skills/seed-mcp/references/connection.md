@@ -8,6 +8,9 @@ MCP endpoint supplied by their operator. The usual connection name is `ark-seed`
 Where supported, set the client tool timeout to 660 seconds for the default
 600-second server deadline.
 
+Seed Audio 1.5 uses the ModelArk key for `seed_audio_15_generate` and Files
+operations. Seed Audio 1.0 and Seed TTS use the Seed Speech key.
+
 The user supplies any required credentials through the client's protected or
 environment-backed header settings.
 

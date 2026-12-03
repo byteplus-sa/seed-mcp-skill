@@ -43,6 +43,7 @@ the affected tools, safe references and output handling.
 | Generate scene audio | Use `seed_audio_generate` with a `text_prompt` that describes the desired scene, including speech, music or sound effects as applicable. |
 | Speak exact text | Use `seed_tts_generate` with exactly one of `text` or `ssml` and an authorized `voice_id`. Preserve supplied wording. |
 | Prepare a managed reference | Use the client-side managed Files workflow for private media. Use public HTTPS references approved for provider access or an authorized Seedance `asset://` ID in agent calls. |
+| Translate or dub video | Use `seed_audio_15_generate` for automatic translation or a target-language SRT. For local subtitles, use [Custom SRT dubbing](references/media-workflows.md#custom-srt-dubbing). |
 
 For verbatim narration, set `text_normalization=false` when rewriting numbers
 or dates would change the requested reading.
