@@ -13,8 +13,8 @@ environment-backed header settings.
 
 | Header | Purpose |
 | --- | --- |
-| `X-ModelArk-Api-Key` | Seedream, Seedance and managed Files |
-| `X-Seed-Speech-Api-Key` | Seed Audio and Seed TTS |
+| `X-ModelArk-Api-Key` | Seedream, Seedance, Seed Audio 1.5 and managed Files |
+| `X-Seed-Speech-Api-Key` | Seed Audio 1.0 and Seed TTS |
 | `X-MCP-Client-Secret` | Optional per-client admission separation |
 
 Keep header values outside chat and model-visible tool arguments. Use the

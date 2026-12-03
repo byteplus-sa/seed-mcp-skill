@@ -43,6 +43,7 @@ the affected tools, safe references and output handling.
 | Generate scene audio | Use `seed_audio_generate` with a `text_prompt` that describes the desired scene, including speech, music or sound effects as applicable. |
 | Speak exact text | Use `seed_tts_generate` with exactly one of `text` or `ssml` and an authorized `voice_id`. Preserve supplied wording. |
 | Prepare a managed reference | Use the client-side managed Files workflow for private media. Use public HTTPS references approved for provider access or an authorized Seedance `asset://` ID in agent calls. |
+| Translate or dub video | Use `seed_audio_15_generate` for automatic translation or a target-language SRT. For local subtitles, use [Custom SRT dubbing](references/media-workflows.md#custom-srt-dubbing). |
 
 For verbatim narration, set `text_normalization=false` when rewriting numbers
 or dates would change the requested reading.
@@ -64,7 +65,7 @@ previews an image request without generating an image.
 - Check `isError` first. Errors may be text-only. Also review `item_errors`,
   variation errors or task errors in a successful tool response. Keep accepted
   task and file IDs even alongside errors. Keep request IDs for diagnostics.
-- Poll every accepted video ID with `gen_task_get` through the client's private
+- Poll accepted Seedance IDs with `gen_task_get` through the client's private
   result handling. Wait `recommended_poll_after_ms` between reads. An unresolved
   ID in `errors` can coexist with `all_terminal=true`. Continue polling active or
   unknown statuses.
