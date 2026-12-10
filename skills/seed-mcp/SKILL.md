@@ -20,6 +20,32 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
    model and use its exact discovered ID. For hosted image or video generation,
    omit `model` to use the service default when the user has no preference.
 
+## Agent Plan billing
+
+Use this path only when the connected schemas advertise `billing_mode` and
+the user selects Agent Plan. An installed skill or local package does not
+prove a hosted server has been upgraded or enabled for Plan generation.
+
+- Use the separately configured Plan connection and call `ark_list_models`
+  with `{"input":{"billing_mode":"agent_plan"}}`. Use its exact public
+  `model_id`, not the upstream Plan alias or a private endpoint.
+- Send `billing_mode="agent_plan"` on image/video creates and every video
+  get/list/cancel/delete call. Keep `{task_id, billing_mode, model}` together,
+  including accepted IDs returned alongside errors. Never infer billing from
+  a task ID or try the Platform route after a Plan error.
+- Configure the dedicated Plan key and required independent client secret
+  privately as described in [Connection](references/connection.md#agent-plan).
+  Do not mix Platform keys or endpoint headers into the Plan connection.
+  Seed Speech, Audio 1.5 and Files keep their existing separate routes.
+- Respect discovered Plan limits and `generation_enabled`. A disabled
+  generation gate still permits authorized recovery of existing tasks.
+  Initial Plan support excludes Draft, 4K, structured video edit/extend,
+  transparent output, point/bbox edits, layers, Base64 output and `asset://`.
+- Plan dry runs report AFP separately from USD. A null video AFP estimate is
+  unavailable, not free. Quota or entitlement errors never authorize a
+  fallback to separately billed Platform APIs, a different key, or a new
+  submission after an uncertain result.
+
 ## Protect credentials and media access
 
 Provider keys and signed media URLs are credentials. Keep them outside the
