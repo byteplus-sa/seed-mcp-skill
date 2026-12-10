@@ -13,7 +13,7 @@ environment-backed header settings.
 
 | Header | Purpose |
 | --- | --- |
-| `X-ModelArk-Api-Key` | Seedream, Seedance, Seed Audio 1.5 and managed Files |
+| `X-ModelArk-Api-Key` | Platform Seedream/Seedance, Seed Audio 1.5 and managed Files |
 | `X-Seed-Speech-Api-Key` | Seed Audio 1.0 and Seed TTS |
 | `X-MCP-Client-Secret` | Optional per-client admission separation |
 
@@ -39,3 +39,41 @@ configuration status and fix missing settings in the client.
 On hosted image and video requests, omit `model` to use the service's default
 route, or set the exact discovered public model ID the user requested. Use
 discovered limits for duration, resolution, input media and supported modes.
+
+## Agent Plan
+
+Check the live schemas for `billing_mode` before configuring this optional
+route. A server without it cannot be enabled by swapping an API key.
+
+Use a separate user-level connection such as `seed-agent-plan` to the
+operator-approved HTTPS MCP endpoint. The subscriber obtains their dedicated
+key in the [Agent Plan console](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan)
+and enters it privately in the client's secret or environment-backed settings:
+
+| Header | Private source example |
+| --- | --- |
+| `X-ModelArk-Agent-Plan-Api-Key` | `SEED_MCP_AGENT_PLAN_KEY` |
+| `X-MCP-Client-Secret` | `SEED_MCP_CLIENT_SECRET` |
+
+The independent client secret is required for Plan HTTP and contains 32 random
+bytes encoded as 64 lowercase hex. It remains optional for existing Platform
+and Speech routes. Never reuse the Plan key as the client secret. Do not put
+actual values in chat, tool arguments, shell commands or shared configuration.
+
+Do not attach a Platform key or private ModelArk endpoint headers to this
+connection. A Coding Plan key is not an Agent Plan key. The hosted operator
+receives the live credential in memory for upstream forwarding; use only a
+trusted operator. The Plan route sends it only to the dedicated
+`https://ark.ap-southeast.bytepluses.com/api/plan/v3` base.
+
+Verify configuration with
+`{"input":{"billing_mode":"agent_plan","check_connection":true}}`.
+This checks presence and conflicts, not subscription authentication, quota,
+entitlement or billing. Inspect `generation_enabled` separately from
+`configuration_valid`. Retain the same mode for subsequent task recovery.
+
+For local stdio on a supporting package, use private client environment
+`BYTEPLUS_AGENTPLAN_API_KEY` and explicit
+`AGENT_PLAN_GENERATION_ENABLED=true`. Keep existing Platform settings
+unchanged. Setup does not authorize a live generation, credential rotation,
+or hosted feature enablement.
