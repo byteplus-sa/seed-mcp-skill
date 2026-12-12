@@ -20,7 +20,13 @@ your projects. For manual installation, copy `skills/seed-mcp/` into the skill
 directory supported by your client.
 
 Configure your MCP connection and provider keys in your client. See the bundled
-[connection guide](skills/seed-mcp/references/connection.md).
+[connection guide](skills/seed-mcp/references/connection.md) to select Platform
+or Agent Plan billing. The skill keeps generation and recovery on that connection.
+
+For an existing authorized portrait, see
+[Seedance image assets](skills/seed-mcp/references/media-workflows.md#seedance-image-assets).
+On a compatible deployment, the agent can pass the asset ID directly to regular
+Seedance 2.5 without uploading the image again.
 
 ## Try it
 

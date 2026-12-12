@@ -1,6 +1,6 @@
 ---
 name: seed-mcp
-description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, create Seed Audio soundscapes, synthesize exact text with Seed TTS, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
+description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, reuse authorized Seedance asset IDs on Platform or compatible Agent Plan connections, create Seed Audio soundscapes, synthesize exact text with Seed TTS, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
 ---
 
 # Seed MCP
@@ -8,13 +8,13 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
 ## Connect and discover
 
 1. Use the tools from the user's configured Seed MCP connection, under its
-   existing name. The usual hosted connection name is `ark-seed`. For setup
-   and discovery checks, read [Connection](references/connection.md).
+   existing name. For setup and discovery checks, read
+   [Connection](references/connection.md).
 2. Start with `ark_list_models` and `{"input":{}}` for a new generation
-   workflow. Read `services` as well as `models`. Seed Audio appears in
-   `services`. Discovery describes configuration and capability limits. Account
-   authorization is determined by the provider. For an existing task or file ID,
-   use its read tool directly.
+   workflow. Read `services` as well as `models`. Look for Seed Audio under
+   `services` on Platform. Discovery describes configuration and capability
+   limits. The provider determines account access. For an existing task or
+   file ID, use its read tool directly.
 3. Use live tool schemas and discovered limits for arguments. Send arguments
    inside `input` and call tools directly. Preserve an explicitly requested
    model and use its exact discovered ID. For hosted image or video generation,
@@ -22,29 +22,25 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
 
 ## Agent Plan billing
 
-Use this path only when the connected schemas advertise `billing_mode` and
-the user selects Agent Plan. An installed skill or local package does not
-prove a hosted server has been upgraded or enabled for Plan generation.
+Use the connection's configured mode for discovery, image and video generation,
+and all task operations. Omit tool `billing_mode` to inherit it. A conflicting
+mode is rejected. Missing connection mode defaults to Platform (`modelark`).
+If the user requests a particular mode, verify that the connection matches
+before proceeding. See [Connection](references/connection.md#agent-plan).
 
-- Use the separately configured Plan connection and call `ark_list_models`
-  with `{"input":{"billing_mode":"agent_plan"}}`. Use its exact public
-  `model_id`, not the upstream Plan alias or a private endpoint.
-- Send `billing_mode="agent_plan"` on image/video creates and every video
-  get/list/cancel/delete call. Keep `{task_id, billing_mode, model}` together,
-  including accepted IDs returned alongside errors. Never infer billing from
-  a task ID or try the Platform route after a Plan error.
-- Configure the dedicated Plan key and required independent client secret
-  privately as described in [Connection](references/connection.md#agent-plan).
-  Do not mix Platform keys or endpoint headers into the Plan connection.
-  Seed Speech, Audio 1.5 and Files keep their existing separate routes.
-- Respect discovered Plan limits and `generation_enabled`. A disabled
-  generation gate still permits authorized recovery of existing tasks.
-  Initial Plan support excludes Draft, 4K, structured video edit/extend,
-  transparent output, point/bbox edits, layers, Base64 output and `asset://`.
-- Plan dry runs report AFP separately from USD. A null video AFP estimate is
-  unavailable, not free. Quota or entitlement errors never authorize a
-  fallback to separately billed Platform APIs, a different key, or a new
-  submission after an uncertain result.
+- Keep `{task_id, billing_mode, model}` together, including IDs returned alongside
+  errors. Recover on the original connection. Never infer billing from a task
+  ID, switch keys or fall back to another billing route.
+- Use discovered public model IDs. Agent Plan takes no private endpoints or
+  provider aliases. Disabled Plan generation blocks creates and dry runs but
+  still allows authorized task recovery. Plan previews report AFP separately
+  from USD. A null amount means the estimate is unavailable. Files and
+  Seed Audio 1.5 require Platform. Seed Speech uses separate credentials and billing.
+- Plan excludes Draft, 4K, structured edit/extend, transparency, point/bbox
+  edits, layers and Base64 output. For an authorized `asset-…` or `asset://`
+  image reference, follow [Seedance image assets](references/media-workflows.md#seedance-image-assets)
+  before submission. Plan asset support depends on the deployment and is limited
+  to regular Seedance 2.5 with role `reference_image`.
 
 ## Protect credentials and media access
 
@@ -68,7 +64,7 @@ the affected tools, safe references and output handling.
 | Find an existing video | Use `gen_task_get` for known IDs. Use `gen_task_list` for recent tasks when an ID is missing. Match the task to the user's request before acting on it. |
 | Generate scene audio | Use `seed_audio_generate` with a `text_prompt` that describes the desired scene, including speech, music or sound effects as applicable. |
 | Speak exact text | Use `seed_tts_generate` with exactly one of `text` or `ssml` and an authorized `voice_id`. Preserve supplied wording. |
-| Prepare a managed reference | Use the client-side managed Files workflow for private media. Use public HTTPS references approved for provider access or an authorized Seedance `asset://` ID in agent calls. |
+| Prepare a reference | Use approved HTTPS media, the Platform Files workflow, or an [existing Seedance image asset](references/media-workflows.md#seedance-image-assets). |
 | Translate or dub video | Use `seed_audio_15_generate` for automatic translation or a target-language SRT. For local subtitles, use [Custom SRT dubbing](references/media-workflows.md#custom-srt-dubbing). |
 
 For verbatim narration, set `text_normalization=false` when rewriting numbers
