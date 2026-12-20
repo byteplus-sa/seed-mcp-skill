@@ -86,6 +86,23 @@ previews an image request without generating an image.
 {"input":{"prompt":"A red ceramic cup on a wooden table in soft window light","dry_run":true}}
 ```
 
+### Seedance 2.6 and 2.6 Flash
+
+Both currently require Platform. Agent Plan does not yet list either model.
+If `ark_list_models` omits the requested model, stop and report the gap.
+Never switch models or billing routes automatically. Pass the public ID as
+`model` and configure the matching hosted endpoint header privately.
+
+| Variant | Public ID | Hosted endpoint header | Resolutions |
+| --- | --- | --- | --- |
+| 2.6 | `dreamina-seedance-2-6-261215` | `X-ModelArk-Seedance-26-Endpoint` | 720p, 1080p, 4k |
+| 2.6 Flash (preview) | `dreamina-seedance-2-6-flash-261215` | `X-ModelArk-Seedance-26-Flash-Endpoint` | 720p, 1080p |
+
+Both default to 720p and accept 4–30 seconds or `duration=-1` for auto.
+Neither supports Draft yet. While `video.supports_draft` is false, omit
+`draft` and `draft_task_id`. Use `dry_run=true` to check settings without
+generating video. A dry run cannot confirm account access.
+
 ## Poll, recover and deliver
 
 - Check `isError` first. Errors may be text-only. Also review `item_errors`,
