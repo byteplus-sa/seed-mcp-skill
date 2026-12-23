@@ -36,6 +36,13 @@ header presence and route configuration. It makes no provider calls and covers
 neither Seed Speech credentials nor local stdio. Share only the resulting
 configuration status and fix missing settings in the client.
 
+For a hosted Platform video, check `connection.routes` for the requested
+public `model_id` with `configured=true` and `source="request_header"`.
+`configuration_valid=true` may cover only the 2.5 routes. If the selected
+2.6 route is missing, report the [required header name](../SKILL.md#seedance-26-and-26-flash)
+and keep its value private. Even a dry run requires the matching header.
+Never substitute another endpoint or billing mode.
+
 On hosted image and video requests, omit `model` to use the service's default
 route, or set the exact discovered public model ID the user requested. Use
 discovered limits for duration, resolution, input media and supported modes.

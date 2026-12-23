@@ -88,20 +88,31 @@ previews an image request without generating an image.
 
 ### Seedance 2.6 and 2.6 Flash
 
-Both currently require Platform. Agent Plan does not yet list either model.
+Both require Platform. On HTTP, check the [hosted route](references/connection.md#check-availability-without-generating-media)
+for the exact model before a preview or submission.
 If `ark_list_models` omits the requested model, stop and report the gap.
-Never switch models or billing routes automatically. Pass the public ID as
-`model` and configure the matching hosted endpoint header privately.
+Never switch models or billing routes automatically. On HTTP, pass the
+public ID as `model` and configure the matching header privately.
+On stdio, use the exact discovered binding for the requested model.
 
-| Variant | Public ID | Hosted endpoint header | Resolutions |
+| Variant | Public ID | Hosted endpoint header | ModelArk resolutions |
 | --- | --- | --- | --- |
 | 2.6 | `dreamina-seedance-2-6-261215` | `X-ModelArk-Seedance-26-Endpoint` | 720p, 1080p, 4k |
-| 2.6 Flash (preview) | `dreamina-seedance-2-6-flash-261215` | `X-ModelArk-Seedance-26-Flash-Endpoint` | 720p, 1080p |
+| 2.6 Flash | `dreamina-seedance-2-6-flash-261215` | `X-ModelArk-Seedance-26-Flash-Endpoint` | 480p, 720p, 1080p |
+
+**Check the selected model's `video` limits.** [ModelArk](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api)
+supports Flash 480p, MOV and audio-only references. Seed MCP 0.6.0 rejects
+these three Flash options. Check every requested option against
+`resolutions`, `output_formats` and `supports_audio_only_input`.
+If an option is unavailable, stop and report the gap.
 
 Both default to 720p and accept 4–30 seconds or `duration=-1` for auto.
-Neither supports Draft yet. While `video.supports_draft` is false, omit
-`draft` and `draft_task_id`. Use `dry_run=true` to check settings without
-generating video. A dry run cannot confirm account access.
+Omit `draft` and `draft_task_id` on both. A Flash 480p render is a paid
+generation and cannot be promoted. Use `dry_run=true` for a free settings
+check. For budgeting use `preview.estimated_cost_usd`. If the server also
+returns `preview.estimated_promotional_cost_usd`, check `preview.promotion_audience` and
+[offer terms](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing#video-pricing).
+A dry run cannot confirm account access or discount eligibility.
 
 ## Poll, recover and deliver
 
@@ -124,6 +135,9 @@ generating video. A dry run cannot confirm account access.
   delivery to attach or present generated media. Share only safely obtained
   status and IDs if secure delivery is unavailable. Keep signed URLs out of
   chat and shared logs.
+- Read returned video settings from `tasks[].settings` when available.
+  A null setting means unknown. Preserve explicit `false` and `0` values.
+  Missing settings alone are no reason to resubmit a task.
 - Save the hosted Seed TTS `AudioContent` at `content[0]` client-side. Use
   `structuredContent` for metadata. The native audio block is the deliverable.
   When saving is required, check native audio export support before synthesis.
