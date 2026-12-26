@@ -2,11 +2,11 @@
 
 ## Use media references safely
 
-Use a user-approved HTTPS reference that requires no embedded credential. For
-Seedance, an existing `asset://` ID is also supported when the provider key has
-access. Check the live schemas and model limits for reference types and formats.
+Use a user-approved HTTPS reference that requires no embedded credential.
+Check the live schemas and model limits for reference types and formats.
+For an existing asset, follow [Seedance image assets](#seedance-image-assets).
 
-Managed Files are a client-side workflow. `ark_file_upload`, `ark_file_get`
+Managed Files require Platform. `ark_file_upload`, `ark_file_get`
 and `ark_file_list` can return signed URLs. Use them only through an integration
 that keeps those values private and exposes file IDs, status and sanitized
 errors. If a user has a local file or private URL, let them stage it directly
@@ -15,9 +15,54 @@ through their trusted client or provider interface.
 The client can wait for the file to become active, then bind the reference to
 generation outside model context. Report a processing failure using its file
 ID and sanitized error. Seed MCP generation does not resolve a managed file ID
-as a media input. If the client cannot bind a private reference securely, use
-a user-approved public reference or an authorized Seedance asset ID when
-available. Keep the original access URL private.
+as a media input. Keep the original access URL private.
+
+## Seedance image assets
+
+For a user-authorized image already registered in the asset library, including
+an Advanced Creation Rights portrait, pass the existing ID directly to
+`seedance_create_task`. Confirm the type and intended role if unclear. An
+asset group ID and a managed Files ID cannot substitute for an image asset.
+Do not fetch, re-upload or publish the portrait, or request IAM keys.
+
+- Prefix a bare `asset-EXAMPLE` with `asset://` once. Preserve an existing
+  `asset://asset-EXAMPLE` as supplied. Keep real IDs out of shared examples.
+- Platform supports authorized Seedance assets subject to model limits.
+  On compatible Agent Plan deployments, use native assets only as
+  `reference_image` on regular Seedance 2.5. Flash, first/last frames, video
+  and audio references still require HTTPS on Plan. Preserve the user's
+  selected model and role.
+- When support is uncertain, preview the exact request with `dry_run=true`
+  on the selected connection. If the deployment rejects it, stop and report
+  the limitation. Never switch billing, drop the asset or substitute media.
+  A successful preview confirms request validation only. The provider
+  determines access at generation time.
+
+For a new video guided by an image, prefer `omni_reference_task_type="reference"`.
+This preview uses a placeholder. Replace it with the user's authorized asset
+URI and confirm the public model ID through discovery.
+
+```json
+{
+  "input": {
+    "model": "dreamina-seedance-2-5-260628",
+    "prompt": "The person in @Image1 gives a gentle nod.",
+    "images": [
+      {"kind": "url", "url": "asset://asset-EXAMPLE", "role": "reference_image"}
+    ],
+    "omni_reference_task_type": "reference",
+    "resolution": "480p",
+    "duration": 4,
+    "ratio": "1:1",
+    "generate_audio": false,
+    "dry_run": true
+  }
+}
+```
+
+Direct API tests on Platform and Agent Plan Team Large verified one image
+reference on regular Seedance 2.5. They did not verify Personal Plan asset
+access, Team subscription support through MCP or hosted MCP generation.
 
 ## Custom SRT dubbing
 
@@ -66,8 +111,9 @@ capabilities when applicable.
 
 ## Recover an existing request
 
-Use accepted task IDs for video polling. Inspect the MCP error flag, per-item
-errors and status for each requested ID. An unresolved ID can coexist with
+Use the original connection and accepted task IDs for video polling. Inspect
+the MCP error flag, per-item errors and status for each requested ID.
+An unresolved ID can coexist with
 `all_terminal=true`. Retry eligible read failures with the server's poll interval
 or bounded backoff. Reconcile timeouts and partial acceptance before any new
 work. Request IDs are for diagnostics. Keep access credentials out of diagnostics.
