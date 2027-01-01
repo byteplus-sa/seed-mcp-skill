@@ -14,13 +14,19 @@ environment-backed header settings.
 | Header | Purpose |
 | --- | --- |
 | `X-ModelArk-Api-Key` | Platform Seedream/Seedance, Seed Audio 1.5 and managed Files |
-| `X-Seed-Speech-Api-Key` | Seed Audio 1.0 and Seed TTS |
+| `X-Seed-Speech-Api-Key` | Seed Audio 1.0, Seed TTS and standard-file Seed ASR |
 | `X-MCP-Client-Secret` | Optional per-client admission separation |
 
 Keep header values outside chat and model-visible tool arguments. Use the
 configured connection and let the client apply its own credential settings.
 Task and file access follow provider authorization. The optional client secret
 affects admission only. Local stdio connections use server-side configuration.
+
+For [Seed ASR 2.5](media-workflows.md#seed-asr-25-file-transcription),
+use the Speech header above on HTTP or configure
+`BYTEPLUS_SEED_SPEECH_API_KEY` privately on local stdio. A public HTTPS
+recording needs no ModelArk endpoint or storage setup. Speech has separate
+billing from Agent Plan.
 
 ## Check availability without generating media
 

@@ -1,7 +1,8 @@
 # Seed MCP Agent Skill
 
 Install `seed-mcp` to give your agent workflows for Seedream images, Seedance
-video, Seed Audio, Seed TTS, and ModelArk reference files. The skill uses your
+video, Seed Audio, Seed TTS, [Seed ASR 2.5 file transcription](skills/seed-mcp/references/media-workflows.md#seed-asr-25-file-transcription),
+and ModelArk reference files. The skill uses your
 existing MCP connection and teaches the agent to recover tasks and save results.
 Read the [skill instructions](skills/seed-mcp/SKILL.md). The skill also appears
 on skills.sh as `byteplus-sa/seed-mcp-skill/seed-mcp`.
