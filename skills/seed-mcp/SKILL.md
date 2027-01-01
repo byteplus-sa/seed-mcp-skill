@@ -1,6 +1,6 @@
 ---
 name: seed-mcp
-description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, create Seed Audio soundscapes, synthesize exact text with Seed TTS, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
+description: Use the connected BytePlus Seed MCP server to discover models, preview or generate Seedream images and Seedance videos, create Seed Audio soundscapes, synthesize exact text with Seed TTS, transcribe audio files with Seed ASR 2.5, manage ModelArk reference files, and recover existing results. Use when the user names Seed MCP or selects it as the media tool.
 ---
 
 # Seed MCP
@@ -68,6 +68,7 @@ the affected tools, safe references and output handling.
 | Find an existing video | Use `gen_task_get` for known IDs. Use `gen_task_list` for recent tasks when an ID is missing. Match the task to the user's request before acting on it. |
 | Generate scene audio | Use `seed_audio_generate` with a `text_prompt` that describes the desired scene, including speech, music or sound effects as applicable. |
 | Speak exact text | Use `seed_tts_generate` with exactly one of `text` or `ssml` and an authorized `voice_id`. Preserve supplied wording. |
+| Transcribe an audio file | Follow [Seed ASR 2.5 file transcription](references/media-workflows.md#seed-asr-25-file-transcription). Retain a fresh UUID before one paid `seed_asr_create_task` call. Recover with `seed_asr_get_task` using the same Speech key. |
 | Prepare a managed reference | Use the client-side managed Files workflow for private media. Use public HTTPS references approved for provider access or an authorized Seedance `asset://` ID in agent calls. |
 | Translate or dub video | Use `seed_audio_15_generate` for automatic translation or a target-language SRT. For local subtitles, use [Custom SRT dubbing](references/media-workflows.md#custom-srt-dubbing). |
 
@@ -118,7 +119,10 @@ A dry run cannot confirm account access or discount eligibility.
 
 - Check `isError` first. Errors may be text-only. Also review `item_errors`,
   variation errors or task errors in a successful tool response. Keep accepted
-  task and file IDs even alongside errors. Keep request IDs for diagnostics.
+  task and file IDs even alongside errors. Keep diagnostic request IDs.
+- For ASR, the submission `request_id` also serves as the `task_id`. Query
+  that UUID even after uncertain delivery. Never resubmit to check progress.
+  Save `results[]` privately on success. Treat `no_speech` as terminal.
 - Poll accepted Seedance IDs with `gen_task_get` through the client's private
   result handling. Wait `recommended_poll_after_ms` between reads. An unresolved
   ID in `errors` can coexist with `all_terminal=true`. Continue polling active or
