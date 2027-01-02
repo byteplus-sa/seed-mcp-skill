@@ -19,6 +19,17 @@ as a media input. If the client cannot bind a private reference securely, use
 a user-approved public reference or an authorized Seedance asset ID when
 available. Keep the original access URL private.
 
+For an explicitly authorized `ark_file_delete`, check the returned file ID
+and require the boolean `deleted=true`. Keep the file and request IDs when
+the outcome is uncertain. Check `ark_file_get` before considering another
+delete. Absence alone cannot identify which call removed the file.
+
+For local S3 references, keep `media_upload` results in the trusted client.
+Renew with `media_presign` using the original local state after a confirmed
+upload. If a write is uncertain or ownership cannot be verified, keep the
+object key and ask the storage operator to reconcile it. Avoid uploading
+again just to recover a URL.
+
 ## Seed ASR 2.5 file transcription
 
 For a **new recording**, check `ark_list_models` with

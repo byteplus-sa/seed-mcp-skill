@@ -8,7 +8,7 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
 ## Connect and discover
 
 1. Use the tools from the user's configured Seed MCP connection, under its
-   existing name. The usual hosted connection name is `ark-seed`. For setup
+   existing name. The usual hosted connection name is `seed-mcp`. For setup
    and discovery checks, read [Connection](references/connection.md).
 2. Start with `ark_list_models` and `{"input":{}}` for a new generation
    workflow. Read `services` as well as `models`. Seed Audio appears in
@@ -19,6 +19,10 @@ description: Use the connected BytePlus Seed MCP server to discover models, prev
    inside `input` and call tools directly. Preserve an explicitly requested
    model and use its exact discovered ID. For hosted image or video generation,
    omit `model` to use the service default when the user has no preference.
+4. Omit unused filters. An empty `task_ids` list matches nothing. If the live
+   schema rejects an option such as `dry_run`, preserve the requested preview
+   and stop before making a paid call. Never drop an unsupported safety control
+   to make a request succeed.
 
 ## Agent Plan billing
 
@@ -26,17 +30,15 @@ Use this path only when the connected schemas advertise `billing_mode` and
 the user selects Agent Plan. An installed skill or local package does not
 prove a hosted server has been upgraded or enabled for Plan generation.
 
-- Use the separately configured Plan connection and call `ark_list_models`
-  with `{"input":{"billing_mode":"agent_plan"}}`. Use its exact public
-  `model_id`, not the upstream Plan alias or a private endpoint.
-- Send `billing_mode="agent_plan"` on image/video creates and every video
-  get/list/cancel/delete call. Keep `{task_id, billing_mode, model}` together,
-  including accepted IDs returned alongside errors. Never infer billing from
-  a task ID or try the Platform route after a Plan error.
-- Configure the dedicated Plan key and required independent client secret
-  privately as described in [Connection](references/connection.md#agent-plan).
-  Do not mix Platform keys or endpoint headers into the Plan connection.
-  Seed Speech, Audio 1.5 and Files keep their existing separate routes.
+- Select the user's [Plan connection](references/connection.md#agent-plan).
+  Check `ark_list_models` with `{"input":{}}`. Use the exact public model ID.
+  The connection selects the mode. An explicit `billing_mode` must match it.
+- Keep `{task_id, billing_mode, model}` together, including IDs returned
+  alongside errors. Recover tasks through the matching connection. Never
+  infer the mode from an ID or switch to Platform after a Plan error.
+- Configure only the Plan key in the shared ModelArk key field. Keep
+  Platform endpoints off this connection. The independent client secret
+  is optional. Speech, Audio 1.5 and Files keep their separate routes.
 - Respect discovered Plan limits and `generation_enabled`. A disabled
   generation gate still permits authorized recovery of existing tasks.
   Initial Plan support excludes Draft, 4K, structured video edit/extend,
