@@ -4,7 +4,7 @@
 
 Use the existing Seed MCP entry in the user's client. To connect the hosted
 service for the first time, the user selects Streamable HTTP and enters the
-MCP endpoint supplied by their operator. The usual connection name is `ark-seed`.
+MCP endpoint supplied by their operator. The usual connection name is `seed-mcp`.
 Where supported, set the client tool timeout to 660 seconds for the default
 600-second server deadline.
 
@@ -13,7 +13,8 @@ environment-backed header settings.
 
 | Header | Purpose |
 | --- | --- |
-| `X-ModelArk-Api-Key` | Platform Seedream/Seedance, Seed Audio 1.5 and managed Files |
+| `X-MCP-Billing-Mode` | `modelark` (default) or `agent_plan` for the visual connection |
+| `X-ModelArk-Api-Key` | Key for the selected visual mode. Use Platform for Seed Audio 1.5 and Files. |
 | `X-Seed-Speech-Api-Key` | Seed Audio 1.0, Seed TTS and standard-file Seed ASR |
 | `X-MCP-Client-Secret` | Optional per-client admission separation |
 
@@ -21,6 +22,11 @@ Keep header values outside chat and model-visible tool arguments. Use the
 configured connection and let the client apply its own credential settings.
 Task and file access follow provider authorization. The optional client secret
 affects admission only. Local stdio connections use server-side configuration.
+
+For local stdio, use private environment settings or explicitly select a
+private dotenv file with an absolute `ARK_MCP_ENV_FILE` path or the server's
+`--env-file` option. Avoid relying on the working directory. Keep credentials
+out of command arguments. Environment settings override values in the file.
 
 For [Seed ASR 2.5](media-workflows.md#seed-asr-25-file-transcription),
 use the Speech header above on HTTP or configure
@@ -58,35 +64,24 @@ discovered limits for duration, resolution, input media and supported modes.
 Check the live schemas for `billing_mode` before configuring this optional
 route. A server without it cannot be enabled by swapping an API key.
 
-Use a separate user-level connection such as `seed-agent-plan` to the
-operator-approved HTTPS MCP endpoint. The subscriber obtains their dedicated
-key in the [Agent Plan console](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan)
-and enters it privately in the client's secret or environment-backed settings:
+Use the same trusted HTTPS MCP URL with `X-MCP-Billing-Mode=agent_plan`.
+Keep any existing Platform entry intact. Supply the subscriber's
+[Agent Plan key](https://ai.byteplus.com/ark/region:ap-southeast-1/subscription/agent-plan)
+privately through `X-ModelArk-Api-Key`. Never add Platform endpoint headers
+or combine the shared key field with a legacy Plan key field.
 
-| Header | Private source example |
-| --- | --- |
-| `X-ModelArk-Agent-Plan-Api-Key` | `SEED_MCP_AGENT_PLAN_KEY` |
-| `X-MCP-Client-Secret` | `SEED_MCP_CLIENT_SECRET` |
+`X-MCP-Client-Secret` is optional. If configured, use 32 independent random
+bytes encoded as 64 lowercase hexadecimal characters. Never reuse a provider
+key. Omit an unused header entirely. The hosted operator receives the
+provider credential in memory for upstream forwarding. Use a trusted
+operator and keep all values in private client settings.
 
-The independent client secret is required for Plan HTTP and contains 32 random
-bytes encoded as 64 lowercase hex. It remains optional for existing Platform
-and Speech routes. Never reuse the Plan key as the client secret. Do not put
-actual values in chat, tool arguments, shell commands or shared configuration.
+Use `{"input":{"check_connection":true}}` for a hosted configuration check.
+Verify the selected mode and check `generation_enabled` separately from
+`configuration_valid`. This checks presence and conflicts only. It cannot
+confirm authentication, quota, entitlement or billing.
 
-Do not attach a Platform key or private ModelArk endpoint headers to this
-connection. A Coding Plan key is not an Agent Plan key. The hosted operator
-receives the live credential in memory for upstream forwarding; use only a
-trusted operator. The Plan route sends it only to the dedicated
-`https://ark.ap-southeast.bytepluses.com/api/plan/v3` base.
-
-Verify configuration with
-`{"input":{"billing_mode":"agent_plan","check_connection":true}}`.
-This checks presence and conflicts, not subscription authentication, quota,
-entitlement or billing. Inspect `generation_enabled` separately from
-`configuration_valid`. Retain the same mode for subsequent task recovery.
-
-For local stdio on a supporting package, use private client environment
-`BYTEPLUS_AGENTPLAN_API_KEY` and explicit
-`AGENT_PLAN_GENERATION_ENABLED=true`. Keep existing Platform settings
-unchanged. Setup does not authorize a live generation, credential rotation,
-or hosted feature enablement.
+For local stdio on a supporting package, configure `MCP_BILLING_MODE=agent_plan`
+and set `BYTEPLUS_MODELARK_API_KEY` privately for that connection. An existing
+Plan key field is supported only with explicit Plan mode and no shared key.
+Setup does not authorize generation, credential rotation or feature enablement.
