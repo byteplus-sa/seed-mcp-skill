@@ -84,4 +84,7 @@ confirm authentication, quota, entitlement or billing.
 For local stdio on a supporting package, configure `MCP_BILLING_MODE=agent_plan`
 and set `BYTEPLUS_MODELARK_API_KEY` privately for that connection. An existing
 Plan key field is supported only with explicit Plan mode and no shared key.
-Setup does not authorize generation, credential rotation or feature enablement.
+Local Plan connections allow discovery and authorized recovery by default.
+Set `AGENT_PLAN_GENERATION_ENABLED=true` only with explicit permission to
+enable previews and new generation. Setup alone does not authorize a paid
+call, credential rotation or a change to the hosted service.
